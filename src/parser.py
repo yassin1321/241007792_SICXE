@@ -45,6 +45,8 @@ class SourceLine:
     operand: Optional[str] = None
     comment: Optional[str] = None
     errors: List[str] = field(default_factory=list)
+    address: Optional[int] = None    # filled in by Pass 1 (LOCCTR value)
+    size: int = 0                    # bytes this line takes, set by Pass 1
 
     # ---- helpers used by the later passes -------------------------
     @property

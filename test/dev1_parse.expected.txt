@@ -1,24 +1,35 @@
-LINE  KIND      LABEL    OPCODE   OPERAND          COMMENT
-----------------------------------------------------------------------
-   1  comment                                      Developmental test 1: source parsing
-   2  comment                                      Covers labels, opcodes, operands, comments, blank lines,
-   3  comment                                      quoted constants with spaces, and + # @ = prefixes.
-   4  statement DEMO     START    0                
-   5  statement ENTRY    NORM                      no operand, rest is comment
-   6  blank                                        
-   7  statement          COMPR    A,B              register pair
-   8  statement          LDA      #5               immediate
-   9  statement          STA      VALUE            simple
-  10  statement          +JSUB    TARGET           format 4
-  11  statement          LDA      @PTR             
-  12  statement          STCH     BUF,X            indexed
-  13  statement          LDA      =C'EOF'          literal
-  14  statement EOFMSG   BYTE     C'END OF FILE'   spaces kept inside quotes
-  15  statement DOT      BYTE     C'A.B'           dot inside quotes is not a comment
-  16  statement VALUE    RESW     1                
-  17  statement PTR      WORD     0                
-  18  statement BUF      RESB     10               
-  19  statement TARGET   RSUB                      
-  20  statement          END      ENTRY            
+LINE  LOC    LABEL    OPCODE   OPERAND         
+--------------------------------------------------
+   4  000000 DEMO     START    0               
+   5  000000 ENTRY    NORM                     
+   7  000001          COMPR    A,B             
+   8  000003          LDA      #5              
+   9  000006          STA      VALUE           
+  10  000009          +JSUB    TARGET          
+  11  00000D          LDA      @PTR            
+  12  000010          STCH     BUF,X           
+  13  000013          LDA      =C'EOF'         
+  14  000016 EOFMSG   BYTE     C'END OF FILE'  
+  15  000021 DOT      BYTE     C'A.B'          
+  16  000024 VALUE    RESW     1               
+  17  000027 PTR      WORD     0               
+  18  00002A BUF      RESB     10              
+  19  000034 TARGET   RSUB                     
+  20  000037          END      ENTRY           
 
-Parsing finished successfully.
+SYMTAB
+SYMBOL   ADDRESS
+----------------
+ENTRY    000000
+EOFMSG   000016
+DOT      000021
+VALUE    000024
+PTR      000027
+BUF      00002A
+TARGET   000034
+
+Program name   : DEMO
+Start address  : 000000
+Program length : 000037
+
+Pass 1 finished successfully.
