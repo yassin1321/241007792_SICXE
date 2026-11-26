@@ -1,0 +1,24 @@
+LINE  KIND      LABEL    OPCODE   OPERAND          COMMENT
+----------------------------------------------------------------------
+   1  comment                                      Developmental test 1: source parsing
+   2  comment                                      Covers labels, opcodes, operands, comments, blank lines,
+   3  comment                                      quoted constants with spaces, and + # @ = prefixes.
+   4  statement DEMO     START    0                
+   5  statement ENTRY    NORM                      no operand, rest is comment
+   6  blank                                        
+   7  statement          COMPR    A,B              register pair
+   8  statement          LDA      #5               immediate
+   9  statement          STA      VALUE            simple
+  10  statement          +JSUB    TARGET           format 4
+  11  statement          LDA      @PTR             
+  12  statement          STCH     BUF,X            indexed
+  13  statement          LDA      =C'EOF'          literal
+  14  statement EOFMSG   BYTE     C'END OF FILE'   spaces kept inside quotes
+  15  statement DOT      BYTE     C'A.B'           dot inside quotes is not a comment
+  16  statement VALUE    RESW     1                
+  17  statement PTR      WORD     0                
+  18  statement BUF      RESB     10               
+  19  statement TARGET   RSUB                      
+  20  statement          END      ENTRY            
+
+Parsing finished successfully.
