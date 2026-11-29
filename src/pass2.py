@@ -227,6 +227,13 @@ def pass2(result):
     errors = []
     base = None                # value set by BASE, cleared by NOBASE
 
+    # entry address: the first executable instruction, unless END names one
+    result.entry_address = result.start_address
+    for line in result.program:
+        if line.mnemonic in OPTAB:
+            result.entry_address = line.address
+            break
+
     for line in result.program:
         op = line.mnemonic
         try:
@@ -255,6 +262,12 @@ def pass2(result):
 
             elif op == "NOBASE":
                 base = None
+
+            elif op == "END" and line.operand:
+                entry, relative = evaluate(line.operand, result.symtab)
+                if not relative:
+                    raise AsmError(f"END operand '{line.operand}' must be an address in the program")
+                result.entry_address = entry
 
         except AsmError as e:
             errors.append((line.line_no, str(e)))

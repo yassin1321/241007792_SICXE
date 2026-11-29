@@ -1,0 +1,29 @@
+LINE  LOC    LABEL    OPCODE   OPERAND          OBJECT CODE
+--------------------------------------------------------------
+  10  0FFFF0 BAD      START    FFFF0            
+  11  0FFFF0          LDA                       
+  12  0FFFF3          RMO      A                
+  13  0FFFF5 EMPTY    BYTE     C''              
+  14  0FFFF5 BIG      WORD     99999999         
+  15  0FFFF8 BUF      RESB     32               
+  16  100018          END      NOPE             
+
+SYMTAB
+SYMBOL   ADDRESS
+----------------
+EMPTY    0FFFF5
+BIG      0FFFF5
+BUF      0FFFF8
+
+Program name   : BAD
+Start address  : 0FFFF0
+Program length : 000028
+
+Assembly failed with 6 error(s):
+  ERROR (line 11): LDA needs an operand
+  ERROR (line 12): RMO needs two registers
+  ERROR (line 13): malformed BYTE constant 'C'''
+  ERROR (line 14): WORD value 99999999 does not fit in 3 bytes
+  ERROR (line 15): address overflow: location 100018 is past FFFFF
+  ERROR (line 16): undefined symbol 'NOPE'
+No object file was written.

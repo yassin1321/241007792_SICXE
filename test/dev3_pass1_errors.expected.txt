@@ -30,3 +30,4 @@ Assembly failed with 5 error(s):
   ERROR (line 12): '+' (format 4) is not allowed with COMPR
   ERROR (line 13): invalid RESW count 'ABC'
   ERROR (line 14): malformed BYTE constant 'X'F''
+No object file was written.

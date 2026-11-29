@@ -5,7 +5,7 @@
 .   LDA =C'EOF' at 0 -> disp 9-3 = 6 -> 032006
 .   WORD LEN-1 is relative (needs an M record), WORD -1 -> FFFFFF
 LIT     START   0
-        LDA     =C'EOF'
+BEGIN   LDA     =C'EOF'
         LDA     =X'05'
         LDA     =C'EOF'
         LTORG
@@ -18,4 +18,4 @@ PTR     WORD    LEN-1
 DIFF    WORD    LEN-NEG
 LEN     BYTE    X'1F2E'
 MSG     BYTE    C'HI'
-        END     LIT
+        END     BEGIN

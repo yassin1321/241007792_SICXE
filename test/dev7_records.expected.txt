@@ -1,0 +1,38 @@
+LINE  LOC    LABEL    OPCODE   OPERAND          OBJECT CODE
+--------------------------------------------------------------
+   9  001000 REC      START    1000             
+  10  001000 FIRST    LDA      ALPHA            032004
+  11  001003          +STA     BETA             0F101010
+  12  001007 ALPHA    WORD     5                000005
+  13  00100A GAP      RESB     6                
+  14  001010 BETA     WORD     0                000000
+  15  001013 PTR      WORD     BETA             001010
+  16  001016 LONG     BYTE     C'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789' 4142434445464748494A4B4C4D4E4F505152535455565758595A30313233343536373839
+  17  00103A          END      FIRST            
+
+SYMTAB
+SYMBOL   ADDRESS
+----------------
+FIRST    001000
+ALPHA    001007
+GAP      00100A
+BETA     001010
+PTR      001013
+LONG     001016
+
+Program name   : REC
+Start address  : 001000
+Program length : 00003A
+
+OBJECT PROGRAM
+--------------------
+H^REC   ^001000^00003A
+T^001000^0A^032004^0F101010^000005
+T^001010^06^000000^001010
+T^001016^1E^4142434445464748494A4B4C4D4E4F505152535455565758595A30313233
+T^001034^06^343536373839
+M^000004^05
+M^000013^06
+E^001000
+
+Assembly finished successfully. Object file: test/dev7_records.obj

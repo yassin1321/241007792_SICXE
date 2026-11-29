@@ -10,6 +10,7 @@ class Pass1Result:
         self.program_name = ""
         self.start_address = 0
         self.program_length = 0
+        self.entry_address = 0    # where execution starts (set in Pass 2)
         self.symtab = {}          # label -> address
         self.littab = {}          # literal (e.g. =C'EOF') -> address
         self.lines = []           # the parsed lines, now with addresses

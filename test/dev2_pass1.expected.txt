@@ -21,4 +21,12 @@ Program name   : DEMO
 Start address  : 000000
 Program length : 000013
 
-Assembly finished successfully.
+OBJECT PROGRAM
+--------------------
+H^DEMO  ^000000^000013
+T^000000^0D^C8^A003^010005^0F2004^4B100010
+T^000010^03^4F0000
+M^00000A^05
+E^000000
+
+Assembly finished successfully. Object file: test/dev2_pass1.obj

@@ -23,7 +23,7 @@ Program name   : ERR
 Start address  : 000000
 Program length : 0013A1
 
-Assembly failed with 8 error(s):
+Assembly failed with 9 error(s):
   ERROR (line 12): undefined symbol 'NOWHERE'
   ERROR (line 13): invalid register 'Q'
   ERROR (line 14): '17' must be a number from 1 to 16
@@ -32,3 +32,5 @@ Assembly failed with 8 error(s):
   ERROR (line 17): value 5000 does not fit in 12 bits (use + for format 4)
   ERROR (line 18): indexing (,X) cannot be used with # or @
   ERROR (line 19): invalid expression 'BUF+'
+  ERROR (line 22): undefined symbol 'ERR'
+No object file was written.

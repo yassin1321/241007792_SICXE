@@ -2,7 +2,11 @@
 SIC/XE assembler - command-line entry point.
 
 Usage:
-    python main.py <source.asm>
+    python main.py <source.asm> [output.obj]
+
+If no output name is given, the object file is written next to the
+source file with the .obj extension (input1.asm -> input1.obj).
+The object file is only written when there are no errors.
 """
 
 import os
@@ -11,6 +15,7 @@ import sys
 from src.parser import parse_file
 from src.pass1 import pass1
 from src.pass2 import pass2
+from src.objwriter import build_records
 
 
 def print_listing(program):
@@ -41,11 +46,15 @@ def print_littab(littab):
 
 
 def main(argv):
-    if len(argv) != 2:
-        print("Usage: python main.py <source.asm>")
+    if len(argv) not in (2, 3):
+        print("Usage: python main.py <source.asm> [output.obj]")
         return 2
 
     path = argv[1]
+    if len(argv) == 3:
+        out_path = argv[2]
+    else:
+        out_path = os.path.splitext(path)[0] + ".obj"
     if not os.path.isfile(path):
         print(f"Error: input file '{path}' not found.")
         return 1
@@ -74,9 +83,19 @@ def main(argv):
         print(f"\nAssembly failed with {len(errors)} error(s):")
         for line_no, msg in sorted(errors):
             print(f"  ERROR (line {line_no}): {msg}")
+        print("No object file was written.")
         return 1
 
-    print("\nAssembly finished successfully.")
+    records = build_records(result)
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(records) + "\n")
+
+    print("\nOBJECT PROGRAM")
+    print("-" * 20)
+    for rec in records:
+        print(rec)
+
+    print(f"\nAssembly finished successfully. Object file: {out_path}")
     return 0
 
 

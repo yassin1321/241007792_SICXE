@@ -1,7 +1,7 @@
 LINE  LOC    LABEL    OPCODE   OPERAND          OBJECT CODE
 --------------------------------------------------------------
    7  000000 LIT      START    0                
-   8  000000          LDA      =C'EOF'          032006
+   8  000000 BEGIN    LDA      =C'EOF'          032006
    9  000003          LDA      =X'05'           032006
   10  000006          LDA      =C'EOF'          032000
   11  000009          LTORG                     
@@ -16,12 +16,13 @@ LINE  LOC    LABEL    OPCODE   OPERAND          OBJECT CODE
   18  00001C DIFF     WORD     LEN-NEG          000009
   19  00001F LEN      BYTE     X'1F2E'          1F2E
   20  000021 MSG      BYTE     C'HI'            4849
-  21  000023          END      LIT              
+  21  000023          END      BEGIN            
   21  000023 *                 =X'0A'           0A
 
 SYMTAB
 SYMBOL   ADDRESS
 ----------------
+BEGIN    000000
 NEG      000016
 PTR      000019
 DIFF     00001C
@@ -39,4 +40,12 @@ Program name   : LIT
 Start address  : 000000
 Program length : 000024
 
-Assembly finished successfully.
+OBJECT PROGRAM
+--------------------
+H^LIT   ^000000^000024
+T^000000^1C^032006^032006^032000^454F46^05^A453^B0C0^AC01^03200D^FFFFFF^00001E
+T^00001C^08^000009^1F2E^4849^0A
+M^000019^06
+E^000000
+
+Assembly finished successfully. Object file: test/dev5_literals_data.obj
