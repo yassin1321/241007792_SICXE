@@ -1,0 +1,42 @@
+LINE  LOC    LABEL    OPCODE   OPERAND          OBJECT CODE
+--------------------------------------------------------------
+   7  000000 LIT      START    0                
+   8  000000          LDA      =C'EOF'          032006
+   9  000003          LDA      =X'05'           032006
+  10  000006          LDA      =C'EOF'          032000
+  11  000009          LTORG                     
+  11  000009 *                 =C'EOF'          454F46
+  11  00000C *                 =X'05'           05
+  12  00000D          SHIFTL   T,4              A453
+  13  00000F          SVC      12               B0C0
+  14  000011          RMO      A,X              AC01
+  15  000013          LDA      =X'0A'           03200D
+  16  000016 NEG      WORD     -1               FFFFFF
+  17  000019 PTR      WORD     LEN-1            00001E
+  18  00001C DIFF     WORD     LEN-NEG          000009
+  19  00001F LEN      BYTE     X'1F2E'          1F2E
+  20  000021 MSG      BYTE     C'HI'            4849
+  21  000023          END      LIT              
+  21  000023 *                 =X'0A'           0A
+
+SYMTAB
+SYMBOL   ADDRESS
+----------------
+NEG      000016
+PTR      000019
+DIFF     00001C
+LEN      00001F
+MSG      000021
+
+LITTAB
+LITERAL      ADDRESS
+--------------------
+=C'EOF'      000009
+=X'05'       00000C
+=X'0A'       000023
+
+Program name   : LIT
+Start address  : 000000
+Program length : 000024
+
+Assembly finished successfully.

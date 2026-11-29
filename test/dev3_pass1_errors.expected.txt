@@ -1,15 +1,15 @@
-LINE  LOC    LABEL    OPCODE   OPERAND         
---------------------------------------------------
-   8  001000 PROG     START    1000            
-   9  001000 LOOP     LDA      ZERO            
-  10  001003 LOOP     STA      ZERO            
-  11  001006          LDZ      ZERO            
-  12  001006          +COMPR   A,B             
-  13  00100A BUF      RESW     ABC             
-  14  00100A ODD      BYTE     X'F'            
-  15  00100A EOF      BYTE     C'EOF'          
-  16  00100D ZERO     WORD     0               
-  17  001010          END      LOOP            
+LINE  LOC    LABEL    OPCODE   OPERAND          OBJECT CODE
+--------------------------------------------------------------
+   8  001000 PROG     START    1000             
+   9  001000 LOOP     LDA      ZERO             03200A
+  10  001003 LOOP     STA      ZERO             0F2007
+  11  001006          LDZ      ZERO             
+  12  001006          +COMPR   A,B              
+  13  00100A BUF      RESW     ABC              
+  14  00100A ODD      BYTE     X'F'             
+  15  00100A EOF      BYTE     C'EOF'           454F46
+  16  00100D ZERO     WORD     0                000000
+  17  001010          END      LOOP             
 
 SYMTAB
 SYMBOL   ADDRESS
@@ -24,7 +24,7 @@ Program name   : PROG
 Start address  : 001000
 Program length : 000010
 
-Pass 1 finished with 5 error(s):
+Assembly failed with 5 error(s):
   ERROR (line 10): duplicate label 'LOOP'
   ERROR (line 11): invalid operation 'LDZ'
   ERROR (line 12): '+' (format 4) is not allowed with COMPR

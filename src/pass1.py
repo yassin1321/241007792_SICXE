@@ -1,16 +1,6 @@
-"""
-Pass 1 of the assembler.
-
-Walks over the parsed lines once and:
-  * keeps a location counter (LOCCTR) = address of the current line
-  * gives every line its address and its size in bytes
-  * builds the symbol table (SYMTAB): label -> address
-  * handles START, END, BYTE, WORD, RESB, RESW
-  * reports duplicate labels, invalid operations and bad operands
-  * calculates the program length
-"""
 
 from src.optab import OPTAB, DIRECTIVES
+from src.parser import SourceLine
 
 MAX_ADDRESS = 0xFFFFF        # SIC/XE memory is 00000 .. FFFFF
 
@@ -21,7 +11,9 @@ class Pass1Result:
         self.start_address = 0
         self.program_length = 0
         self.symtab = {}          # label -> address
+        self.littab = {}          # literal (e.g. =C'EOF') -> address
         self.lines = []           # the parsed lines, now with addresses
+        self.program = []         # statements + literal pool lines, in address order
         self.errors = []          # list of (line_no, message)
 
 
@@ -65,6 +57,30 @@ def is_valid_label(label):
     return label[0].isalpha() and label.isalnum()
 
 
+def normalize_literal(operand):
+    """=c'eof' and =C'eof' are the same literal kind, so make the C/X capital."""
+    return "=" + operand[1:2].upper() + operand[2:]
+
+
+def place_literals(pending, locctr, line_no, result):
+    """
+    Give every waiting literal an address, starting at locctr (used by LTORG
+    and END). Each literal becomes its own line in the program, labelled '*'.
+    Returns the new locctr.
+    """
+    for lit in pending:
+        size = byte_constant_length(lit[1:])
+        lit_line = SourceLine(line_no=line_no, raw="", kind="literal",
+                              label="*", operand=lit)
+        lit_line.address = locctr
+        lit_line.size = size
+        result.littab[lit] = locctr
+        result.program.append(lit_line)
+        locctr += size
+    pending.clear()
+    return locctr
+
+
 def pass1(lines):
     result = Pass1Result()
     result.lines = lines
@@ -76,6 +92,7 @@ def pass1(lines):
     locctr = 0
     first = True
     found_end = False
+    pending_literals = []     # literals seen but not given an address yet
 
     for line in statements:
 
@@ -92,17 +109,29 @@ def pass1(lines):
             result.start_address = locctr
             result.program_name = line.label or ""
             line.address = locctr
+            result.program.append(line)
             first = False
             continue
         first = False
 
-        # ---------- END: stop reading the program ----------
+        # ---------- END: place waiting literals, then stop ----------
         if line.mnemonic == "END":
             line.address = locctr
+            result.program.append(line)
+            locctr = place_literals(pending_literals, locctr, line.line_no, result)
             found_end = True
             break
 
         line.address = locctr
+        result.program.append(line)
+
+        # ---------- remember literals like =C'EOF' for later ----------
+        if line.operand and line.operand.startswith("="):
+            lit = normalize_literal(line.operand)
+            if byte_constant_length(lit[1:]) is None:
+                error(line, f"malformed literal '{line.operand}'")
+            elif lit not in result.littab and lit not in pending_literals:
+                pending_literals.append(lit)
 
         # ---------- put the label in the symbol table ----------
         if line.label:
@@ -161,6 +190,10 @@ def pass1(lines):
 
         line.size = size
         locctr += size
+
+        # LTORG: put the waiting literals right here
+        if op == "LTORG":
+            locctr = place_literals(pending_literals, locctr, line.line_no, result)
 
         if locctr > MAX_ADDRESS + 1:
             error(line, f"address overflow: location {locctr:X} is past FFFFF")

@@ -1,21 +1,22 @@
-LINE  LOC    LABEL    OPCODE   OPERAND         
---------------------------------------------------
-   4  000000 DEMO     START    0               
-   5  000000 ENTRY    NORM                     
-   7  000001          COMPR    A,B             
-   8  000003          LDA      #5              
-   9  000006          STA      VALUE           
-  10  000009          +JSUB    TARGET          
-  11  00000D          LDA      @PTR            
-  12  000010          STCH     BUF,X           
-  13  000013          LDA      =C'EOF'         
-  14  000016 EOFMSG   BYTE     C'END OF FILE'  
-  15  000021 DOT      BYTE     C'A.B'          
-  16  000024 VALUE    RESW     1               
-  17  000027 PTR      WORD     0               
-  18  00002A BUF      RESB     10              
-  19  000034 TARGET   RSUB                     
-  20  000037          END      ENTRY           
+LINE  LOC    LABEL    OPCODE   OPERAND          OBJECT CODE
+--------------------------------------------------------------
+   4  000000 DEMO     START    0                
+   5  000000 ENTRY    NORM                      C8
+   7  000001          COMPR    A,B              A003
+   8  000003          LDA      #5               010005
+   9  000006          STA      VALUE            0F201B
+  10  000009          +JSUB    TARGET           4B100034
+  11  00000D          LDA      @PTR             022017
+  12  000010          STCH     BUF,X            57A017
+  13  000013          LDA      =C'EOF'          032021
+  14  000016 EOFMSG   BYTE     C'END OF FILE'   454E44204F462046494C45
+  15  000021 DOT      BYTE     C'A.B'           412E42
+  16  000024 VALUE    RESW     1                
+  17  000027 PTR      WORD     0                000000
+  18  00002A BUF      RESB     10               
+  19  000034 TARGET   RSUB                      4F0000
+  20  000037          END      ENTRY            
+  20  000037 *                 =C'EOF'          454F46
 
 SYMTAB
 SYMBOL   ADDRESS
@@ -28,8 +29,13 @@ PTR      000027
 BUF      00002A
 TARGET   000034
 
+LITTAB
+LITERAL      ADDRESS
+--------------------
+=C'EOF'      000037
+
 Program name   : DEMO
 Start address  : 000000
-Program length : 000037
+Program length : 00003A
 
-Pass 1 finished successfully.
+Assembly finished successfully.

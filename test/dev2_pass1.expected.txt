@@ -1,14 +1,14 @@
-LINE  LOC    LABEL    OPCODE   OPERAND         
---------------------------------------------------
-   4  000000 DEMO     START    0               
-   5  000000 ENTRY    NORM                     
-   6  000001          COMPR    A,B             
-   7  000003          LDA      #5              
-   8  000006          STA      VALUE           
-   9  000009          +JSUB    TARGET          
-  10  00000D VALUE    RESW     1               
-  11  000010 TARGET   RSUB                     
-  12  000013          END      ENTRY           
+LINE  LOC    LABEL    OPCODE   OPERAND          OBJECT CODE
+--------------------------------------------------------------
+   4  000000 DEMO     START    0                
+   5  000000 ENTRY    NORM                      C8
+   6  000001          COMPR    A,B              A003
+   7  000003          LDA      #5               010005
+   8  000006          STA      VALUE            0F2004
+   9  000009          +JSUB    TARGET           4B100010
+  10  00000D VALUE    RESW     1                
+  11  000010 TARGET   RSUB                      4F0000
+  12  000013          END      ENTRY            
 
 SYMTAB
 SYMBOL   ADDRESS
@@ -21,4 +21,4 @@ Program name   : DEMO
 Start address  : 000000
 Program length : 000013
 
-Pass 1 finished successfully.
+Assembly finished successfully.

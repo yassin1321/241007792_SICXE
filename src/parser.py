@@ -47,6 +47,8 @@ class SourceLine:
     errors: List[str] = field(default_factory=list)
     address: Optional[int] = None    # filled in by Pass 1 (LOCCTR value)
     size: int = 0                    # bytes this line takes, set by Pass 1
+    obj_code: Optional[str] = None   # hex object code, set by Pass 2
+    modification: Optional[Tuple[int, int]] = None   # (address, half-bytes) for an M record
 
     # ---- helpers used by the later passes -------------------------
     @property
