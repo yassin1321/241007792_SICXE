@@ -1,0 +1,57 @@
+LINE  LOC    LABEL    OPCODE   OPERAND          OBJECT CODE
+--------------------------------------------------------------
+   3  000000 TESTPGM  START    0                
+   4  000000 FIRST    LDA      #5               010005
+   5  000003          STA      RESULT           0F201F
+   6  000006          CLEAR    X                B410
+   7  000008          COMPR    A,S              A004
+   8  00000A          FIX                       C4
+   9  00000B          LDCH     BUFFER,X         53A01D
+  10  00000E          J        @PTR             3E2017
+  11  000011          +JSUB    SUB1             4B100035
+  12  000015          LDA      =C'EOF'          032000
+  13  000018          LTORG                     
+  13  000018 *                 =C'EOF'          454F46
+  14  00001B          BASE     PTR              
+  15  00001B MSG      BYTE     C'HELLO'         48454C4C4F
+  16  000020 CODE     BYTE     X'F1A2'          F1A2
+  17  000022 NUM      WORD     123              00007B
+  18  000025 RESULT   RESW     1                
+  19  000028 PTR      WORD     SUB1             000035
+  20  00002B BUFFER   RESB     10               
+  21  000035 SUB1     RSUB                      4F0000
+  22  000038          END      FIRST            
+
+SYMTAB
+SYMBOL   ADDRESS
+----------------
+FIRST    000000
+MSG      00001B
+CODE     000020
+NUM      000022
+RESULT   000025
+PTR      000028
+BUFFER   00002B
+SUB1     000035
+
+LITTAB
+LITERAL      ADDRESS
+--------------------
+=C'EOF'      000018
+
+Program name   : TESTPGM
+Start address  : 000000
+Program length : 000038
+
+OBJECT PROGRAM
+--------------------
+H^TESTPG^000000^000038
+T^000000^1B^010005^0F201F^B410^A004^C4^53A01D^3E2017^4B100035^032000^454F46
+T^00001B^0A^48454C4C4F^F1A2^00007B
+T^000028^03^000035
+T^000035^03^4F0000
+M^000012^05
+M^000028^06
+E^000000
+
+Assembly finished successfully. Object file: test/actual/output1.obj
